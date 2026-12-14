@@ -37,6 +37,12 @@
         <type>checkbox</type>
         <help><![CDATA[Restart AdGuard Home plugin after certificate updates.]]></help>
     </field>
+    <field>
+        <id>certwardenclient.settings.RestartNGINX</id>
+        <label>Restart NGINX</label>
+        <type>checkbox</type>
+        <help><![CDATA[Restart the NGINX plugin after certificate updates.]]></help>
+    </field>
 
     <field>
         <id>certwardenclient.settings.CertName</id>
