@@ -126,6 +126,7 @@ class ServiceController extends ApiMutableModelControllerBase
 
     // do additional actions only if existing cert was updated
     $web_ui_restart = false;
+    $nginx_restart = false;
     if ($cert_updated) {
       $settingsNode = $cwModel->getNodeByReference('settings');
 
@@ -134,18 +135,25 @@ class ServiceController extends ApiMutableModelControllerBase
         (new Backend())->configdRun('adguardhome restart', true);
       }
 
+      // nginx restart
+      if (((string)$settingsNode->RestartNGINX) == "1") {
+        $nginx_restart = true;
+        (new Backend())->configdRun('nginx restart', true);
+      }
+
       // web ui restart
       if (((string)$settingsNode->RestartWebUI) == "1") {
         $web_ui_restart = true;
         (new Backend())->configdRun('webgui restart 3', true);
       }
     }
-  
+
     return [
       "status" => "ok",
       "cert_found" => $cert_found,
       "cert_updated" => $cert_updated,
-      "web_ui_restart" => $web_ui_restart
+      "web_ui_restart" => $web_ui_restart,
+      "nginx_restart" => $nginx_restart
     ];
   }
 }
